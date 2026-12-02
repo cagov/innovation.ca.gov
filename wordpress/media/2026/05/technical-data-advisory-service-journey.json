@@ -1,7 +1,7 @@
 {
   "meta": {
-    "created_date": "2026-05-21T16:56:23",
-    "updated_date": "2026-05-21T17:09:08",
+    "created_date": "2026-12-02T19:58:00",
+    "updated_date": "2026-12-02T19:58:00",
     "field_reference": "https://developer.wordpress.org/rest-api/reference/media/",
     "api_version": "v2",
     "api_url": "https://live-digital-ca-gov.pantheonsite.io/wp-json/wp/v2/",
@@ -15,11 +15,11 @@
   },
   "data": {
     "id": 3711,
-    "date": "2026-05-21T09:56:23",
-    "date_gmt": "2026-05-21T16:56:23",
+    "date": "2026-12-02T11:58:00",
+    "date_gmt": "2026-12-02T19:58:00",
     "guid": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/05/technical-data-advisory-service-journey.png",
-    "modified": "2026-05-21T10:09:08",
-    "modified_gmt": "2026-05-21T17:09:08",
+    "modified": "2026-12-02T11:58:00",
+    "modified_gmt": "2026-12-02T19:58:00",
     "slug": "technical-data-advisory-service-journey",
     "status": "inherit",
     "type": "attachment",
@@ -43,13 +43,13 @@
       "width": 1536,
       "height": 1085,
       "file": "2026/05/technical-data-advisory-service-journey.png",
-      "filesize": 1406289,
+      "filesize": 281532,
       "sizes": {
         "medium": {
           "file": "technical-data-advisory-service-journey-576x407.png",
           "width": 576,
           "height": 407,
-          "filesize": 496405,
+          "filesize": 164603,
           "mime_type": "image/png",
           "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/05/technical-data-advisory-service-journey-576x407.png"
         },
@@ -57,7 +57,7 @@
           "file": "technical-data-advisory-service-journey-1024x723.png",
           "width": 1024,
           "height": 723,
-          "filesize": 1369492,
+          "filesize": 358350,
           "mime_type": "image/png",
           "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/05/technical-data-advisory-service-journey-1024x723.png"
         },
@@ -65,7 +65,7 @@
           "file": "technical-data-advisory-service-journey-150x150.png",
           "width": 150,
           "height": 150,
-          "filesize": 72792,
+          "filesize": 30980,
           "mime_type": "image/png",
           "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/05/technical-data-advisory-service-journey-150x150.png"
         },
@@ -73,7 +73,7 @@
           "file": "technical-data-advisory-service-journey-768x543.png",
           "width": 768,
           "height": 543,
-          "filesize": 826595,
+          "filesize": 244479,
           "mime_type": "image/png",
           "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/05/technical-data-advisory-service-journey-768x543.png"
         },
@@ -97,13 +97,14 @@
         "shutter_speed": "0",
         "title": "",
         "orientation": "0",
-        "keywords": []
+        "keywords": [],
+        "alt": ""
       }
     },
     "post": null,
     "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/05/technical-data-advisory-service-journey.png",
     "filename": "technical-data-advisory-service-journey.png",
-    "filesize": 1406289,
+    "filesize": 281532,
     "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/05/technical-data-advisory-service-journey.png",
     "sizes": [
       {
@@ -123,7 +124,7 @@
         "file": "technical-data-advisory-service-journey-1024x723.png",
         "width": 1024,
         "height": 723,
-        "filesize": 1369492,
+        "filesize": 358350,
         "mime_type": "image/png",
         "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/05/technical-data-advisory-service-journey-1024x723.png"
       },
@@ -134,7 +135,7 @@
         "file": "technical-data-advisory-service-journey-768x543.png",
         "width": 768,
         "height": 543,
-        "filesize": 826595,
+        "filesize": 244479,
         "mime_type": "image/png",
         "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/05/technical-data-advisory-service-journey-768x543.png"
       },
@@ -145,7 +146,7 @@
         "file": "technical-data-advisory-service-journey-576x407.png",
         "width": 576,
         "height": 407,
-        "filesize": 496405,
+        "filesize": 164603,
         "mime_type": "image/png",
         "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/05/technical-data-advisory-service-journey-576x407.png"
       },
@@ -156,7 +157,7 @@
         "file": "technical-data-advisory-service-journey-150x150.png",
         "width": 150,
         "height": 150,
-        "filesize": 72792,
+        "filesize": 30980,
         "mime_type": "image/png",
         "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/05/technical-data-advisory-service-journey-150x150.png"
       }
