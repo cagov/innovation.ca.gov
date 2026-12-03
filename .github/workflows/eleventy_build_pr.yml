@@ -16,14 +16,16 @@ jobs:
     if: "!contains(github.head_ref, 'dependabot')"
     runs-on: ubuntu-26.04
     permissions:
-      pull-requests: write
+      contents: read
+    outputs:
+      urlsafe_branch_name: ${{ steps.branch.outputs.urlsafe_branch_name }}
     steps:
       # - uses: n1hility/cancel-previous-runs@master
       #   with: 
       #     token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/checkout@master
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - name: Use Node.js 22
-        uses: actions/setup-node@master
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 22.17.0
       - name: Get branch name (merge)
@@ -38,8 +40,11 @@ jobs:
         shell: bash
         run: echo "URLSAFE_BRANCH_NAME=$(echo ${BRANCH_NAME} | tr '[:upper:]' '[:lower:]' | sed 's|[^A-Za-z0-9-]|-|g' | sed -E 's|-*([A-Za-z0-9]*.*[A-Za-z0-9]+)-*|\1|')" >> $GITHUB_ENV
       - name: Report escaped branch name
+        id: branch
         shell: bash
-        run: echo ${URLSAFE_BRANCH_NAME}
+        run: |
+          echo ${URLSAFE_BRANCH_NAME}
+          echo "urlsafe_branch_name=${URLSAFE_BRANCH_NAME}" >> $GITHUB_OUTPUT
       - name: Build 11ty
         run: |
           mkdir dist
@@ -55,7 +60,7 @@ jobs:
           echo 'Sitemap: https://innovation.ca.gov/sitemap.xml' >> _site/robots.txt
 
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@master
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
@@ -67,11 +72,18 @@ jobs:
       - name: Invalidate Cloudfront cache
         run: AWS_MAX_ATTEMPTS=10 aws cloudfront create-invalidation --distribution-id  E1OXUPLBNPS6DU --paths "/*"
 
+  # Separate job so the PR comment action never runs where AWS credentials are present
+  comment:
+    needs: build_deploy
+    runs-on: ubuntu-26.04
+    permissions:
+      pull-requests: write
+    steps:
       - name: Post URL to PR
-        uses: mshick/add-pr-comment@v2.8.2
+        uses: mshick/add-pr-comment@b8f338c590a895d50bcbfa6c5859251edc8952fc # v2.8.2
         with:
           message: |
-            Preview site available at [${{ env.URLSAFE_BRANCH_NAME }}.pr.digital.ca.gov](https://${{ env.URLSAFE_BRANCH_NAME }}.pr.digital.ca.gov/).
+            Preview site available at [${{ needs.build_deploy.outputs.urlsafe_branch_name }}.pr.digital.ca.gov](https://${{ needs.build_deploy.outputs.urlsafe_branch_name }}.pr.digital.ca.gov/).
           # repo-token: ${{ secrets.GITHUB_TOKEN }}
           # repo-token-user-login: 'github-actions[bot]'
           allow-repeats: false
