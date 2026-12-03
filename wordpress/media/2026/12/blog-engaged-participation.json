@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "created_date": "2026-12-03T22:43:56",
+    "updated_date": "2026-12-03T22:46:04",
+    "field_reference": "https://developer.wordpress.org/rest-api/reference/media/",
+    "api_version": "v2",
+    "api_url": "https://live-digital-ca-gov.pantheonsite.io/wp-json/wp/v2/",
+    "object_url": "https://live-digital-ca-gov.pantheonsite.io/wp-json/wp/v2/media/4278",
+    "process": {
+      "source_code": "https://github.com/cagov/wordpress-to-github",
+      "source_data": "https://live-digital-ca-gov.pantheonsite.io",
+      "deployment_target": "https://github.com/cagov/digital.ca.gov/tree/main"
+    },
+    "refresh_frequency": "as needed"
+  },
+  "data": {
+    "id": 4278,
+    "date": "2026-12-03T14:43:56",
+    "date_gmt": "2026-12-03T22:43:56",
+    "guid": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation.png",
+    "modified": "2026-12-03T14:46:04",
+    "modified_gmt": "2026-12-03T22:46:04",
+    "slug": "blog-engaged-participation",
+    "status": "inherit",
+    "type": "attachment",
+    "link": "https://live-digital-ca-gov.pantheonsite.io/blog-engaged-participation/",
+    "title": "blog-engaged-participation",
+    "author": "Michael Sullivan",
+    "featured_media": 0,
+    "comment_status": "closed",
+    "ping_status": "closed",
+    "template": "",
+    "meta": [],
+    "categories": [
+      1
+    ],
+    "description": "<p class=\"attachment\"><a href='https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation.png'><img loading=\"lazy\" decoding=\"async\" width=\"576\" height=\"377\" src=\"https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-576x377.png\" class=\"attachment-medium size-medium\" alt=\"An infographic showing 103 people in 14 conversations. They came from the Bay Area, Central Coast, Central Valley, Far North / North Coast, Los Angeles, Sacramento Valley / Sierra Foothills, Sierra Region, Southern California, and didn&#039;t say\" srcset=\"https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-576x377.png 576w, https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1024x671.png 1024w, https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-768x503.png 768w, https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1536x1006.png 1536w, https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation.png 1752w\" sizes=\"auto, (max-width: 576px) 100vw, 576px\" /></a></p>\n",
+    "caption": "",
+    "alt_text": "An infographic showing 103 people in 14 conversations. They came from the Bay Area, Central Coast, Central Valley, Far North / North Coast, Los Angeles, Sacramento Valley / Sierra Foothills, Sierra Region, Southern California, and didn't say",
+    "media_type": "image",
+    "mime_type": "image/png",
+    "media_details": {
+      "width": 1752,
+      "height": 1148,
+      "file": "2026/12/blog-engaged-participation.png",
+      "filesize": 405179,
+      "sizes": {
+        "medium": {
+          "file": "blog-engaged-participation-576x377.png",
+          "width": 576,
+          "height": 377,
+          "filesize": 72516,
+          "mime_type": "image/png",
+          "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-576x377.png"
+        },
+        "large": {
+          "file": "blog-engaged-participation-1024x671.png",
+          "width": 1024,
+          "height": 671,
+          "filesize": 176292,
+          "mime_type": "image/png",
+          "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1024x671.png"
+        },
+        "thumbnail": {
+          "file": "blog-engaged-participation-150x150.png",
+          "width": 150,
+          "height": 150,
+          "filesize": 12752,
+          "mime_type": "image/png",
+          "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-150x150.png"
+        },
+        "medium_large": {
+          "file": "blog-engaged-participation-768x503.png",
+          "width": 768,
+          "height": 503,
+          "filesize": 111678,
+          "mime_type": "image/png",
+          "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-768x503.png"
+        },
+        "1536x1536": {
+          "file": "blog-engaged-participation-1536x1006.png",
+          "width": 1536,
+          "height": 1006,
+          "filesize": 337471,
+          "mime_type": "image/png",
+          "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1536x1006.png"
+        },
+        "full": {
+          "file": "blog-engaged-participation.png",
+          "width": 1752,
+          "height": 1148,
+          "mime_type": "image/png",
+          "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation.png"
+        }
+      },
+      "image_meta": {
+        "aperture": "0",
+        "credit": "",
+        "camera": "",
+        "caption": "",
+        "created_timestamp": "0",
+        "copyright": "",
+        "focal_length": "0",
+        "iso": "0",
+        "shutter_speed": "0",
+        "title": "",
+        "orientation": "0",
+        "keywords": [],
+        "alt": ""
+      }
+    },
+    "post": null,
+    "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation.png",
+    "filename": "blog-engaged-participation.png",
+    "filesize": 405179,
+    "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation.png",
+    "sizes": [
+      {
+        "type": "full",
+        "path": "2026/12/blog-engaged-participation.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation.png",
+        "file": "blog-engaged-participation.png",
+        "width": 1752,
+        "height": 1148,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation.png"
+      },
+      {
+        "type": "1536x1536",
+        "path": "2026/12/blog-engaged-participation-1536x1006.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1536x1006.png",
+        "file": "blog-engaged-participation-1536x1006.png",
+        "width": 1536,
+        "height": 1006,
+        "filesize": 337471,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1536x1006.png"
+      },
+      {
+        "type": "large",
+        "path": "2026/12/blog-engaged-participation-1024x671.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1024x671.png",
+        "file": "blog-engaged-participation-1024x671.png",
+        "width": 1024,
+        "height": 671,
+        "filesize": 176292,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1024x671.png"
+      },
+      {
+        "type": "medium_large",
+        "path": "2026/12/blog-engaged-participation-768x503.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-768x503.png",
+        "file": "blog-engaged-participation-768x503.png",
+        "width": 768,
+        "height": 503,
+        "filesize": 111678,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-768x503.png"
+      },
+      {
+        "type": "medium",
+        "path": "2026/12/blog-engaged-participation-576x377.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-576x377.png",
+        "file": "blog-engaged-participation-576x377.png",
+        "width": 576,
+        "height": 377,
+        "filesize": 72516,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-576x377.png"
+      },
+      {
+        "type": "thumbnail",
+        "path": "2026/12/blog-engaged-participation-150x150.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-150x150.png",
+        "file": "blog-engaged-participation-150x150.png",
+        "width": 150,
+        "height": 150,
+        "filesize": 12752,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-150x150.png"
+      }
+    ],
+    "path": "2026/12/blog-engaged-participation.png"
+  }
+}
