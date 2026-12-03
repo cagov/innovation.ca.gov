@@ -1,7 +1,7 @@
 {
   "meta": {
     "created_date": "2026-10-12T20:16:38",
-    "updated_date": "2026-12-03T00:50:02",
+    "updated_date": "2026-12-03T00:50:07",
     "field_reference": "https://developer.wordpress.org/rest-api/reference/pages/",
     "api_version": "v2",
     "api_url": "https://live-digital-ca-gov.pantheonsite.io/wp-json/wp/v2/",
@@ -18,8 +18,8 @@
     "date": "2026-10-12T13:16:38",
     "date_gmt": "2026-10-12T20:16:38",
     "guid": "https://live-digital-ca-gov.pantheonsite.io/?page_id=4136",
-    "modified": "2026-12-02T16:50:02",
-    "modified_gmt": "2026-12-03T00:50:02",
+    "modified": "2026-12-02T16:50:07",
+    "modified_gmt": "2026-12-03T00:50:07",
     "slug": "senior-product-manager-2",
     "status": "publish",
     "type": "page",
@@ -37,7 +37,9 @@
       "footnotes": ""
     },
     "categories": [],
-    "tags": [],
+    "tags": [
+      "#do-not-crawl"
+    ],
     "design_system_fields": {
       "template": "page"
     },
@@ -68,7 +70,19 @@
       "twitter_description": null
     },
     "headless_categories": [],
-    "headless_tags": [],
+    "headless_tags": [
+      {
+        "term_id": 40,
+        "name": "#do-not-crawl",
+        "slug": "do-not-crawl-2",
+        "term_group": 0,
+        "term_taxonomy_id": 40,
+        "taxonomy": "post_tag",
+        "description": "",
+        "parent": 0,
+        "filter": "raw"
+      }
+    ],
     "headless_publishing": [],
     "headless_preview": [],
     "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/join-us/senior-product-manager-2/"
