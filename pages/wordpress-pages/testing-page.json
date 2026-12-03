@@ -1,7 +1,7 @@
 {
   "meta": {
     "created_date": "2023-06-06T22:00:59",
-    "updated_date": "2026-12-02T19:47:57",
+    "updated_date": "2026-12-03T22:47:46",
     "field_reference": "https://developer.wordpress.org/rest-api/reference/pages/",
     "api_version": "v2",
     "api_url": "https://live-digital-ca-gov.pantheonsite.io/wp-json/wp/v2/",
@@ -18,8 +18,8 @@
     "date": "2023-06-06T15:00:59",
     "date_gmt": "2023-06-06T22:00:59",
     "guid": "https://live-digital-ca-gov.pantheonsite.io/?page_id=1226",
-    "modified": "2026-12-02T11:47:57",
-    "modified_gmt": "2026-12-02T19:47:57",
+    "modified": "2026-12-03T14:47:46",
+    "modified_gmt": "2026-12-03T22:47:46",
     "slug": "testing-page",
     "status": "publish",
     "type": "page",
@@ -97,6 +97,77 @@
     ],
     "headless_publishing": [],
     "headless_preview": [],
-    "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/testing-page/"
+    "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/testing-page/",
+    "media": [
+      {
+        "id": 4278,
+        "type": "full",
+        "path": "2026/12/blog-engaged-participation.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation.png",
+        "file": "blog-engaged-participation.png",
+        "width": 1752,
+        "height": 1148,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation.png",
+        "source_url_match": true,
+        "featured": false
+      },
+      {
+        "id": 4278,
+        "type": "1536x1536",
+        "path": "2026/12/blog-engaged-participation-1536x1006.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1536x1006.png",
+        "file": "blog-engaged-participation-1536x1006.png",
+        "width": 1536,
+        "height": 1006,
+        "filesize": 337471,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1536x1006.png",
+        "source_url_match": true,
+        "featured": false
+      },
+      {
+        "id": 4278,
+        "type": "large",
+        "path": "2026/12/blog-engaged-participation-1024x671.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1024x671.png",
+        "file": "blog-engaged-participation-1024x671.png",
+        "width": 1024,
+        "height": 671,
+        "filesize": 176292,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1024x671.png",
+        "source_url_match": true,
+        "featured": false
+      },
+      {
+        "id": 4278,
+        "type": "medium_large",
+        "path": "2026/12/blog-engaged-participation-768x503.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-768x503.png",
+        "file": "blog-engaged-participation-768x503.png",
+        "width": 768,
+        "height": 503,
+        "filesize": 111678,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-768x503.png",
+        "source_url_match": true,
+        "featured": false
+      },
+      {
+        "id": 4278,
+        "type": "medium",
+        "path": "2026/12/blog-engaged-participation-576x377.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-576x377.png",
+        "file": "blog-engaged-participation-576x377.png",
+        "width": 576,
+        "height": 377,
+        "filesize": 72516,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-576x377.png",
+        "source_url_match": true,
+        "featured": false
+      }
+    ]
   }
 }
