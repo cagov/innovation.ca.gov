@@ -1,7 +1,7 @@
 {
   "meta": {
     "created_date": "2026-12-04T19:47:17",
-    "updated_date": "2026-12-04T19:47:17",
+    "updated_date": "2026-12-04T19:54:10",
     "field_reference": "https://developer.wordpress.org/rest-api/reference/posts/",
     "api_version": "v2",
     "api_url": "https://live-digital-ca-gov.pantheonsite.io/wp-json/wp/v2/",
@@ -18,8 +18,8 @@
     "date": "2026-12-04T11:47:17",
     "date_gmt": "2026-12-04T19:47:17",
     "guid": "https://live-digital-ca-gov.pantheonsite.io/?p=4263",
-    "modified": "2026-12-04T11:47:17",
-    "modified_gmt": "2026-12-04T19:47:17",
+    "modified": "2026-12-04T11:54:10",
+    "modified_gmt": "2026-12-04T19:54:10",
     "slug": "democracy-by-design",
     "status": "publish",
     "type": "post",
