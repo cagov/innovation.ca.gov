@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "created_date": "2026-12-04T00:40:05",
+    "updated_date": "2026-12-04T00:40:05",
+    "field_reference": "https://developer.wordpress.org/rest-api/reference/media/",
+    "api_version": "v2",
+    "api_url": "https://live-digital-ca-gov.pantheonsite.io/wp-json/wp/v2/",
+    "object_url": "https://live-digital-ca-gov.pantheonsite.io/wp-json/wp/v2/media/4287",
+    "process": {
+      "source_code": "https://github.com/cagov/wordpress-to-github",
+      "source_data": "https://live-digital-ca-gov.pantheonsite.io",
+      "deployment_target": "https://github.com/cagov/digital.ca.gov/tree/main"
+    },
+    "refresh_frequency": "as needed"
+  },
+  "data": {
+    "id": 4287,
+    "date": "2026-12-03T16:40:05",
+    "date_gmt": "2026-12-04T00:40:05",
+    "guid": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/engaged-visualization-h264.mp4",
+    "modified": "2026-12-03T16:40:05",
+    "modified_gmt": "2026-12-04T00:40:05",
+    "slug": "engaged-visualization-h264",
+    "status": "inherit",
+    "type": "attachment",
+    "link": "https://live-digital-ca-gov.pantheonsite.io/engaged-visualization-h264/",
+    "title": "engaged-visualization-h264",
+    "author": "Jim Bumgardner",
+    "featured_media": 0,
+    "comment_status": "closed",
+    "ping_status": "closed",
+    "template": "",
+    "meta": [],
+    "categories": [
+      1
+    ],
+    "description": "<div style=\"width: 1200px;\" class=\"wp-video\"><video class=\"wp-video-shortcode\" id=\"video-4287-1\" width=\"1200\" height=\"710\" preload=\"metadata\" controls=\"controls\"><source type=\"video/mp4\" src=\"https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/engaged-visualization-h264.mp4?_=1\" /><a href=\"https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/engaged-visualization-h264.mp4\">https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/engaged-visualization-h264.mp4</a></video></div>\n",
+    "caption": "<p>https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/engaged-visualization-h264.mp4</p>\n",
+    "alt_text": "",
+    "media_type": "file",
+    "mime_type": "video/mp4",
+    "media_details": {
+      "bitrate": 657112,
+      "filesize": 1281470,
+      "mime_type": "video/quicktime",
+      "length": 16,
+      "length_formatted": "0:16",
+      "width": 1920,
+      "height": 1136,
+      "fileformat": "mp4",
+      "dataformat": "quicktime",
+      "codec": "H.264/MPEG-4 AVC",
+      "created_timestamp": -2082844800,
+      "sizes": {}
+    },
+    "post": null,
+    "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/engaged-visualization-h264.mp4",
+    "filename": "engaged-visualization-h264.mp4",
+    "filesize": 1281470,
+    "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/engaged-visualization-h264.mp4",
+    "path": "2026/12/engaged-visualization-h264.mp4"
+  }
+}
