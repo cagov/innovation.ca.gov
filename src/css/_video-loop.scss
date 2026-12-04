@@ -1,0 +1,55 @@
+/* Looping video blocks
+   Self-hosted replacement for the YouTube embed on the Engaged participation
+   visualization (/testing-page/). The markup is authored in WordPress as a
+   Custom HTML block; the behavior lives in src/js/odi-video-loop.js, because
+   WordPress sanitizes <script> out of block content.
+
+   Keep the class names in step with that module's selectors. */
+
+.odi-viz {
+  position: relative;
+}
+
+.odi-viz video {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Matches the 1920x1136 source. Reserving the box up front keeps the poster
+     and the surrounding copy from shifting while the video loads. */
+  aspect-ratio: 120 / 71;
+  /* The visualization's own off-white backdrop, so the letterbox edges during
+     load don't read as a gap in the page. */
+  background: #f4f6f9;
+}
+
+/* Pause control, required by WCAG 2.2.2 (Pause, Stop, Hide) since the clip
+   loops indefinitely. Revealed by odi-video-loop.js — it ships with a `hidden`
+   attribute so it never appears without the script that makes it work. */
+.odi-viz__toggle {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--primary-color);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--primary-color);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.odi-viz__toggle:hover {
+  background: var(--primary-hover-color);
+  border-color: var(--primary-hover-color);
+  color: #fff;
+}
+
+.odi-viz__toggle:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 2px;
+}
