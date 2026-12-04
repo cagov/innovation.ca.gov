@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "created_date": "2026-12-04T19:47:17",
+    "updated_date": "2026-12-04T19:47:17",
+    "field_reference": "https://developer.wordpress.org/rest-api/reference/posts/",
+    "api_version": "v2",
+    "api_url": "https://live-digital-ca-gov.pantheonsite.io/wp-json/wp/v2/",
+    "object_url": "https://live-digital-ca-gov.pantheonsite.io/wp-json/wp/v2/posts/4263",
+    "process": {
+      "source_code": "https://github.com/cagov/wordpress-to-github",
+      "source_data": "https://live-digital-ca-gov.pantheonsite.io",
+      "deployment_target": "https://github.com/cagov/digital.ca.gov/tree/main"
+    },
+    "refresh_frequency": "as needed"
+  },
+  "data": {
+    "id": 4263,
+    "date": "2026-12-04T11:47:17",
+    "date_gmt": "2026-12-04T19:47:17",
+    "guid": "https://live-digital-ca-gov.pantheonsite.io/?p=4263",
+    "modified": "2026-12-04T11:47:17",
+    "modified_gmt": "2026-12-04T19:47:17",
+    "slug": "democracy-by-design",
+    "status": "publish",
+    "type": "post",
+    "link": "https://live-digital-ca-gov.pantheonsite.io/2026/12/04/democracy-by-design/",
+    "title": "Democracy by design: How we created diverse discussions about AI",
+    "excerpt": "<p>Engaged California’s third topic affects every Californian: the impact of AI on work. So we used a new approach to get people’s views on it.&nbsp; We asked people to tell us about the effects of AI, and what state government should do about it. We also asked if they’d like to join a live discussion &#8230; <a title=\"Democracy by design: How we created diverse discussions about AI\" class=\"read-more\" href=\"https://live-digital-ca-gov.pantheonsite.io/2026/12/04/democracy-by-design/\" aria-label=\"More on Democracy by design: How we created diverse discussions about AI\">Read more</a></p>\n",
+    "author": "Tyler Haas, Carl Hollingsworth, and Summer Mothwood",
+    "featured_media": 0,
+    "comment_status": "closed",
+    "ping_status": "closed",
+    "sticky": false,
+    "template": "",
+    "format": "standard",
+    "meta": {
+      "footnotes": ""
+    },
+    "categories": [
+      "Uncategorized"
+    ],
+    "tags": [],
+    "design_system_fields": {
+      "template": "post"
+    },
+    "event": null,
+    "custom_post_date": "",
+    "meta_": {
+      "0": "",
+      "custom_post_link": "",
+      "custom_post_date": "",
+      "custom_post_location": ""
+    },
+    "og_meta": {
+      "editor": {
+        "platform": "WordPress",
+        "plugin": "autodescription",
+        "plugin_name": "The SEO Framework",
+        "plugin_version": "4.1.5.1",
+        "editor_url": "https://live-digital-ca-gov.pantheonsite.io"
+      },
+      "site_name": "innovation.ca.gov",
+      "site_description": "Office of Data and Innovation",
+      "site_url": "https://live-digital-ca-gov.pantheonsite.io",
+      "canonical_url": "https://live-digital-ca-gov.pantheonsite.io/2026/12/04/democracy-by-design/",
+      "page_title": "Democracy by design: How we created diverse discussions about AI",
+      "page_description": "Office of Data and Innovation",
+      "page_social_image_url": null,
+      "page_social_image_width": 1200,
+      "page_social_image_height": 630,
+      "page_social_image_alt": "",
+      "meta_title": null,
+      "meta_description": null,
+      "meta_canonical_url": null,
+      "open_graph_title": null,
+      "open_graph_description": null,
+      "twitter_title": null,
+      "twitter_description": null
+    },
+    "headless_categories": [
+      {
+        "term_id": 1,
+        "name": "Uncategorized",
+        "slug": "uncategorized",
+        "term_group": 0,
+        "term_taxonomy_id": 1,
+        "taxonomy": "category",
+        "description": "",
+        "parent": 0,
+        "filter": "raw",
+        "cat_ID": 1,
+        "category_description": "",
+        "cat_name": "Uncategorized",
+        "category_nicename": "uncategorized",
+        "category_parent": 0
+      }
+    ],
+    "headless_tags": [],
+    "headless_publishing": [],
+    "headless_preview": [],
+    "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/2026/12/04/democracy-by-design/",
+    "media": [
+      {
+        "id": 4278,
+        "type": "full",
+        "path": "2026/12/blog-engaged-participation.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation.png",
+        "file": "blog-engaged-participation.png",
+        "width": 1752,
+        "height": 1148,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation.png",
+        "source_url_match": true,
+        "featured": false
+      },
+      {
+        "id": 4278,
+        "type": "1536x1536",
+        "path": "2026/12/blog-engaged-participation-1536x1006.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1536x1006.png",
+        "file": "blog-engaged-participation-1536x1006.png",
+        "width": 1536,
+        "height": 1006,
+        "filesize": 337471,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1536x1006.png",
+        "source_url_match": true,
+        "featured": false
+      },
+      {
+        "id": 4278,
+        "type": "large",
+        "path": "2026/12/blog-engaged-participation-1024x671.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1024x671.png",
+        "file": "blog-engaged-participation-1024x671.png",
+        "width": 1024,
+        "height": 671,
+        "filesize": 176292,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-1024x671.png",
+        "source_url_match": true,
+        "featured": false
+      },
+      {
+        "id": 4278,
+        "type": "medium_large",
+        "path": "2026/12/blog-engaged-participation-768x503.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-768x503.png",
+        "file": "blog-engaged-participation-768x503.png",
+        "width": 768,
+        "height": 503,
+        "filesize": 111678,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-768x503.png",
+        "source_url_match": true,
+        "featured": false
+      },
+      {
+        "id": 4278,
+        "type": "medium",
+        "path": "2026/12/blog-engaged-participation-576x377.png",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-576x377.png",
+        "file": "blog-engaged-participation-576x377.png",
+        "width": 576,
+        "height": 377,
+        "filesize": 72516,
+        "mime_type": "image/png",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/blog-engaged-participation-576x377.png",
+        "source_url_match": true,
+        "featured": false
+      },
+      {
+        "id": 4288,
+        "type": "full",
+        "path": "2026/12/visualization-poster.jpg",
+        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/visualization-poster.jpg",
+        "file": "visualization-poster.jpg",
+        "width": 1920,
+        "height": 1136,
+        "mime_type": "image/jpeg",
+        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/visualization-poster.jpg",
+        "source_url_match": true,
+        "featured": false
+      }
+    ]
+  }
+}
