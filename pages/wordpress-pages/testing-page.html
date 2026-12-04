@@ -33,16 +33,37 @@
 <p class="wp-block-paragraph">The quotas helped us make discussion groups representative of California. The random draw brought fairness since each person had a chance to be selected. This gave each discussion a diverse set of participants and viewpoints.</p>
 
 
-<div style="width: 100%; max-width: 1200px; margin-bottom: 2rem;">
-  <iframe
-    loading="lazy"
+<div class="odi-viz" style="width: 100%; max-width: 1200px; margin-bottom: 2rem;">
+  <style>
+    .odi-viz { position: relative; }
+    .odi-viz video { display: block; width: 100%; height: auto; aspect-ratio: 120 / 71; background: #f4f6f9; }
+    .odi-viz__toggle {
+      position: absolute; bottom: 0.75rem; right: 0.75rem;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.4rem 0.75rem; border: 1px solid #1a2a3a; border-radius: 4px;
+      background: #fff; color: #1a2a3a; font: inherit; font-size: 0.875rem;
+      line-height: 1.2; cursor: pointer;
+    }
+    .odi-viz__toggle:hover { background: #1a2a3a; color: #fff; }
+    .odi-viz__toggle:focus-visible { outline: 3px solid #1a2a3a; outline-offset: 2px; }
+  </style>
+
+  <video
     title="Engaged data visualization"
-    src="https://www.youtube.com/embed/5-t8C4PctxM?feature=oembed"
-    style="display: block; width: 100%; height: auto; aspect-ratio: 120 / 71; border: 0;"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen>
-  </iframe>
+    poster="https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/visualization-poster.jpg"
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    disablepictureinpicture>
+    <source src="https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/engaged-visualization-h264.mp4" type="video/mp4">
+    <img decoding="async"
+      src="https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2026/12/visualization-poster.jpg"
+      alt="Data visualization of who participated in Engaged California's survey on AI and work: 2,702 survey respondents, narrowed to 937 invited, then 103 people across 14 discussion groups, with participants color-coded by California region."
+      style="display: block; width: 100%; height: auto;">
+  </video>
+
+  <button type="button" class="odi-viz__toggle" hidden>Pause animation</button>
 </div>
 
 <h2 class="wp-block-heading">More fair than other methods</h2>
