@@ -1,7 +1,7 @@
 {
   "meta": {
     "created_date": "2026-12-03T23:42:13",
-    "updated_date": "2026-12-03T23:42:18",
+    "updated_date": "2026-12-04T19:40:19",
     "field_reference": "https://developer.wordpress.org/rest-api/reference/pages/",
     "api_version": "v2",
     "api_url": "https://live-digital-ca-gov.pantheonsite.io/wp-json/wp/v2/",
@@ -18,8 +18,8 @@
     "date": "2026-12-03T15:42:13",
     "date_gmt": "2026-12-03T23:42:13",
     "guid": "https://live-digital-ca-gov.pantheonsite.io/?page_id=4284",
-    "modified": "2026-12-03T15:42:18",
-    "modified_gmt": "2026-12-03T23:42:18",
+    "modified": "2026-12-04T11:40:19",
+    "modified_gmt": "2026-12-04T19:40:19",
     "slug": "exploring-unified-affordable-housing-funding-application-portal",
     "status": "publish",
     "type": "page",
@@ -37,9 +37,7 @@
       "footnotes": ""
     },
     "categories": [],
-    "tags": [
-      "do-not-crawl"
-    ],
+    "tags": [],
     "design_system_fields": {
       "template": "page"
     },
@@ -70,19 +68,7 @@
       "twitter_description": null
     },
     "headless_categories": [],
-    "headless_tags": [
-      {
-        "term_id": 38,
-        "name": "do-not-crawl",
-        "slug": "do-not-crawl",
-        "term_group": 0,
-        "term_taxonomy_id": 38,
-        "taxonomy": "post_tag",
-        "description": "",
-        "parent": 0,
-        "filter": "raw"
-      }
-    ],
+    "headless_tags": [],
     "headless_publishing": [],
     "headless_preview": [],
     "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/our-work/governors-innovation-fellows-program/cohort-2/exploring-unified-affordable-housing-funding-application-portal/"
