@@ -199,43 +199,6 @@ const eleventyReservedDataKeys = [
   "dynamicPermalink",
 ];
 
-/**
- * TEMPORARY. Remove the flip-card list from a synced body, matching <ul> and
- * </ul> in pairs so that a nested list cannot end the match early. Deleted
- * along with the preprocessor that calls it once the markup is gone from
- * WordPress.
- * @param {string} content
- * @returns {string}
- */
-const stripFlipCardList = (content) => {
-  const opener = '<ul class="cagov-flip-cards">';
-  let start = content.indexOf(opener);
-
-  while (start !== -1) {
-    const tag = /<\/?ul\b[^>]*>/gi;
-    tag.lastIndex = start;
-    let depth = 0;
-    let end = -1;
-    let match;
-
-    while ((match = tag.exec(content)) !== null) {
-      depth += match[0].startsWith("</") ? -1 : 1;
-      if (depth === 0) {
-        end = match.index + match[0].length;
-        break;
-      }
-    }
-
-    // Unbalanced markup: leave it alone rather than cutting at a guess.
-    if (end === -1) return content;
-
-    content = content.slice(0, start) + content.slice(end);
-    start = content.indexOf(opener);
-  }
-
-  return content;
-};
-
 let firstBuild = true;
 
 export default function (eleventyConfig) {
@@ -292,18 +255,6 @@ export default function (eleventyConfig) {
       eleventyConfig.ignores.add(`${dir}**/*.${format}`);
     }
   }
-
-  // Temporary. The flip-card markup is still in the WordPress page body for
-  // /who-we-are/meet-the-team/, and synced content is no longer evaluated as a
-  // template, so it would now render as literal text. Strip it until the block
-  // has been deleted in WordPress and the sync has committed the shorter body,
-  // then delete this preprocessor. The cards themselves are rendered from
-  // pages/_includes/meet-the-team.njk.
-  eleventyConfig.addPreprocessor("strip-legacy-team-cards", "html", (data, content) => {
-    if (!isSyncedContent(data?.page?.inputPath)) return;
-    if (!content.includes('<ul class="cagov-flip-cards">')) return;
-    return stripFlipCardList(content);
-  });
 
   eleventyConfig.on('eleventy.before', async ({ runMode }) => {
     // Only build all of the bundle files during first run, not on every change.
