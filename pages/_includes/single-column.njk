@@ -13,7 +13,7 @@
         <article id="post-{{ page.fileSlug }}">       
           <div class="category-label">{{ category | safe }}</div>
           <div class="entry-content">
-            {{ content | safe }}
+            {{ content | safe }}{% block extraContent %}{% endblock %}
           </div>
         </article>
         <span class="return-top hidden-print"></span>

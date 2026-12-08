@@ -13,13 +13,18 @@ permissions:
   contents: read
 
 jobs:
-  build_deploy:
+  # The build compiles semi-trusted WordPress content, so it runs in its own
+  # job that never receives the AWS deploy credentials. See deploy_production.yml.
+  build:
     runs-on: ubuntu-26.04
     steps:
       # - uses: n1hility/cancel-previous-runs@master
       #   with: 
       #     token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/checkout@master
+        with:
+          # do not leave a usable token in .git/config for build code to read
+          persist-credentials: false
       - name: Use Node.js 
         uses: actions/setup-node@master
         with:
@@ -29,6 +34,29 @@ jobs:
           # using npm ci instead of npm install to reduce threat of installing newer packages than intended
           npm ci
           npm run build
+      - name: Package site
+        run: tar -cf site.tar -C _site .
+      - name: Upload site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site.tar
+          retention-days: 1
+
+  # This job holds the AWS keys: no checkout, nothing from the build workspace
+  # but the static artifact being published.
+  deploy:
+    needs: build
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Download site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+      - name: Unpack site
+        run: |
+          mkdir -p _site
+          tar -xf site.tar -C _site
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@master
@@ -42,4 +70,3 @@ jobs:
 
       - name: Invalidate Cloudfront cache
         run: AWS_MAX_ATTEMPTS=10 aws cloudfront create-invalidation --distribution-id  E275WGCQ1RLRUJ --paths "/*"
-

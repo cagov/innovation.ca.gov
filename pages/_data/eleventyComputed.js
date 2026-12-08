@@ -220,11 +220,19 @@ const getPermalink = (article) => {
   return article.permalink;
 };
 
+// WordPress post id of /who-we-are/meet-the-team/.
+const meetTheTeamPageId = 244;
+
 const getLayout = (article) => {
   if (isPost(article)) return "post";
   if (isPage(article) && article?.page.url == "/search/") return "search";
   if (isPage(article) && article?.page.url == "/") return "landing";
   if (isPage(article) && article?.page.url == "/par-statistics/") return "par-statistics";
+  // The team grid is repo-controlled markup in this layout, so that the synced
+  // WordPress body never has to be evaluated as a template to produce it.
+  // Matched on the WordPress post id rather than the URL: the id survives a
+  // rename or re-parent of /who-we-are/meet-the-team/, which the URL does not.
+  if (isPage(article) && article?.data.id == meetTheTeamPageId) return "meet-the-team";
   if (isPage(article) && article?.data.tags.includes("layout-no-sidebar"))
     return "single-column";
   if (isPage(article) && !article?.data.layout) return "content";
