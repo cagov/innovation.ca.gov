@@ -3,6 +3,8 @@ import { transform as lcssTransform } from 'lightningcss';
 import * as sass from 'sass';
 import chalk from 'chalk';
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import pluginRss from '@11ty/eleventy-plugin-rss';
 import eleventyNavigationPlugin from '@11ty/eleventy-navigation';
 
@@ -151,14 +153,157 @@ const markExternalLinks = (content) => {
   return marked.replace(/\u0000ext(\d+)\u0000/g, (_, i) => parked[Number(i)]);
 };
 
+/**
+ * Directories written by the wordpress-to-github sync. Anyone who can publish
+ * a WordPress post or page body controls the bytes in these files, so they are
+ * treated as content, never as code: no template engine runs over them and
+ * their front matter cannot reach the build.
+ */
+const syncedContentDirs = [
+  "pages/wordpress-pages/",
+  "pages/blog/posts/wordpress-posts/",
+];
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+
+/**
+ * Is this input path a file written by the WordPress sync?
+ * @param {string|undefined} filePath An absolute or project-relative path.
+ * @returns {boolean}
+ */
+const isSyncedContent = (filePath) => {
+  if (!filePath) return false;
+  // Resolved against this file's directory rather than the working directory,
+  // so that the check cannot quietly fail open if the build is run from
+  // somewhere other than the project root.
+  const relative = path
+    .relative(projectRoot, path.resolve(projectRoot, filePath))
+    .split(path.sep)
+    .join("/");
+  return syncedContentDirs.some((dir) => relative.startsWith(dir));
+};
+
+/**
+ * Eleventy data keys that steer the build rather than describe the page.
+ * Synced content must not be able to set any of them.
+ */
+const eleventyReservedDataKeys = [
+  "templateEngineOverride",
+  "permalink",
+  "layout",
+  "pagination",
+  "eleventyComputed",
+  "eleventyImport",
+  "eleventyDataSchema",
+  "eleventyExcludeFromCollections",
+  "dynamicPermalink",
+];
+
+/**
+ * TEMPORARY. Remove the flip-card list from a synced body, matching <ul> and
+ * </ul> in pairs so that a nested list cannot end the match early. Deleted
+ * along with the preprocessor that calls it once the markup is gone from
+ * WordPress.
+ * @param {string} content
+ * @returns {string}
+ */
+const stripFlipCardList = (content) => {
+  const opener = '<ul class="cagov-flip-cards">';
+  let start = content.indexOf(opener);
+
+  while (start !== -1) {
+    const tag = /<\/?ul\b[^>]*>/gi;
+    tag.lastIndex = start;
+    let depth = 0;
+    let end = -1;
+    let match;
+
+    while ((match = tag.exec(content)) !== null) {
+      depth += match[0].startsWith("</") ? -1 : 1;
+      if (depth === 0) {
+        end = match.index + match[0].length;
+        break;
+      }
+    }
+
+    // Unbalanced markup: leave it alone rather than cutting at a guess.
+    if (end === -1) return content;
+
+    content = content.slice(0, start) + content.slice(end);
+    start = content.indexOf(opener);
+  }
+
+  return content;
+};
+
 let firstBuild = true;
 
 export default function (eleventyConfig) {
-  eleventyConfig.htmlTemplateEngine = "njk";
   const wordpressImagePath = "img/wordpress";
 
   eleventyConfig.addPlugin(pluginRss);
   eleventyConfig.addPlugin(eleventyNavigationPlugin);
+
+  // Front matter is parsed before any template engine runs, so disabling the
+  // html engine is not enough on its own: a synced body that opened with a
+  // `---` fence could still set build-controlling keys such as permalink,
+  // pagination or templateEngineOverride, and gray-matter's `---js` fence is
+  // evaluated with eval(). Ignore front matter data coming from synced
+  // content, and never run the JavaScript front matter engines anywhere.
+  const parseYamlFrontMatter = eleventyConfig.frontMatterParsingOptions.engines.yaml;
+  const ignoreFrontMatter = () => ({});
+
+  eleventyConfig.setFrontMatterParsingOptions({
+    engines: {
+      yaml: (str, options) =>
+        isSyncedContent(options?.filePath) ? {} : parseYamlFrontMatter(str, options),
+      json: (str, options) =>
+        isSyncedContent(options?.filePath) ? {} : JSON.parse(str),
+      javascript: ignoreFrontMatter,
+      jsLegacy: ignoreFrontMatter,
+    },
+  });
+
+  // Each synced .html has a same-basename .json sidecar, also written by the
+  // sync, and Eleventy loads it as template data for that page. Data keys are
+  // build control: `templateEngineOverride` in particular is honoured even when
+  // htmlTemplateEngine is false, which would hand synced content a Nunjucks
+  // engine again. Keep the sidecar to the descriptive fields the templates
+  // actually read and drop anything Eleventy treats as configuration.
+  eleventyConfig.addDataExtension("json", (contents, filePath) => {
+    const parsed = JSON.parse(contents);
+
+    if (!isSyncedContent(filePath) || parsed === null || typeof parsed !== "object") {
+      return parsed;
+    }
+
+    for (const key of eleventyReservedDataKeys) {
+      delete parsed[key];
+    }
+
+    return parsed;
+  });
+
+  // htmlTemplateEngine only makes .html inert. The sync writes .html and .json
+  // and nothing else, so refuse to build any other template format from these
+  // directories rather than leaving .njk and .11ty.js live there.
+  for (const dir of syncedContentDirs) {
+    for (const format of ["njk", "11ty.js", "md"]) {
+      eleventyConfig.ignores.add(`${dir}**/*.${format}`);
+    }
+  }
+
+  // Temporary. The flip-card markup is still in the WordPress page body for
+  // /who-we-are/meet-the-team/, and synced content is no longer evaluated as a
+  // template, so it would now render as literal text. Strip it until the block
+  // has been deleted in WordPress and the sync has committed the shorter body,
+  // then delete this preprocessor. The cards themselves are rendered from
+  // pages/_includes/meet-the-team.njk.
+  eleventyConfig.addPreprocessor("strip-legacy-team-cards", "html", (data, content) => {
+    if (!isSyncedContent(data?.page?.inputPath)) return;
+    if (!content.includes('<ul class="cagov-flip-cards">')) return;
+    return stripFlipCardList(content);
+  });
 
   eleventyConfig.on('eleventy.before', async ({ runMode }) => {
     // Only build all of the bundle files during first run, not on every change.
@@ -323,7 +468,12 @@ export default function (eleventyConfig) {
   });
 
   return {
-    htmlTemplateEngine: "njk",
+    // Synced WordPress bodies are .html files inside the input directory, so
+    // running a template engine over .html would compile semi-trusted content
+    // as code. Nunjucks is not a sandbox: it reaches JavaScript constructors,
+    // and its include/import tags read any file under the checkout. Layouts in
+    // pages/_includes stay Nunjucks; only content files are inert.
+    htmlTemplateEngine: false,
     markdownTemplateEngine: "md",
     templateFormats: ["html", "njk", "11ty.js", "md"],
     dir: {

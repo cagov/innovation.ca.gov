@@ -18,12 +18,16 @@ jobs:
   # Test tooling runs third-party code (browsers, test dependencies), so it is
   # kept in its own job with no write permissions. It never shares a
   # filesystem, environment or runner with the AWS credentials or the
-  # pull-requests: write token used by build_deploy below.
+  # pull-requests: write token used by the deploy job below.
   test:
     if: "!contains(github.head_ref, 'dependabot')"
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@master
+        with:
+          # npm test builds the site, so this job compiles the same
+          # semi-trusted content: leave it no token in .git/config
+          persist-credentials: false
       - name: Use Node.js 22
         uses: actions/setup-node@master
         with:
@@ -37,17 +41,24 @@ jobs:
           ./node_modules/.bin/playwright install --with-deps
           npm test
 
-  build_deploy:
+  # The build compiles semi-trusted WordPress content, and on a PR it also runs
+  # the contributor's own code (npm lifecycle scripts, the Eleventy config). It
+  # runs in its own job that never receives the AWS deploy credentials, and
+  # hands the deploy job nothing but the finished static artifact.
+  build:
     if: "!contains(github.head_ref, 'dependabot')"
     needs: test
     runs-on: ubuntu-26.04
-    permissions:
-      pull-requests: write
+    outputs:
+      urlsafe_branch_name: ${{ steps.branch.outputs.urlsafe_branch_name }}
     steps:
       # - uses: n1hility/cancel-previous-runs@master
       #   with: 
       #     token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/checkout@master
+        with:
+          # do not leave a usable token in .git/config for build code to read
+          persist-credentials: false
       - name: Use Node.js 22
         uses: actions/setup-node@master
         with:
@@ -61,8 +72,13 @@ jobs:
         shell: bash
         run: echo "BRANCH_NAME=$(echo ${GITHUB_HEAD_REF})" >> $GITHUB_ENV
       - name: Escape branch name for URL
+        id: branch
         shell: bash
-        run: echo "URLSAFE_BRANCH_NAME=$(echo ${BRANCH_NAME} | tr '[:upper:]' '[:lower:]' | sed 's|[^A-Za-z0-9-]|-|g' | sed -E 's|-*([A-Za-z0-9]*.*[A-Za-z0-9]+)-*|\1|')" >> $GITHUB_ENV
+        run: |
+          URLSAFE_BRANCH_NAME=$(echo ${BRANCH_NAME} | tr '[:upper:]' '[:lower:]' | sed 's|[^A-Za-z0-9-]|-|g' | sed -E 's|-*([A-Za-z0-9]*.*[A-Za-z0-9]+)-*|\1|')
+          echo "URLSAFE_BRANCH_NAME=${URLSAFE_BRANCH_NAME}" >> $GITHUB_ENV
+          # the deploy job needs this too, and it does not check the repo out
+          echo "urlsafe_branch_name=${URLSAFE_BRANCH_NAME}" >> $GITHUB_OUTPUT
       - name: Report escaped branch name
         shell: bash
         run: echo ${URLSAFE_BRANCH_NAME}
@@ -77,6 +93,33 @@ jobs:
           echo 'User-agent: *' > _site/robots.txt
           echo 'Disallow: /' >> _site/robots.txt
           echo 'Sitemap: https://innovation.ca.gov/sitemap.xml' >> _site/robots.txt
+      - name: Package site
+        run: tar -cf site.tar -C _site .
+      - name: Upload site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site.tar
+          retention-days: 1
+
+  # This job holds the AWS keys: no checkout, and nothing from the build
+  # workspace but the static artifact being published.
+  deploy:
+    needs: build
+    runs-on: ubuntu-26.04
+    permissions:
+      pull-requests: write
+    env:
+      URLSAFE_BRANCH_NAME: ${{ needs.build.outputs.urlsafe_branch_name }}
+    steps:
+      - name: Download site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+      - name: Unpack site
+        run: |
+          mkdir -p _site
+          tar -xf site.tar -C _site
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@master
@@ -86,7 +129,14 @@ jobs:
           aws-region: us-west-1
 
       - name: Deploy site to S3
-        run: aws s3 sync --acl public-read --follow-symlinks --delete ./_site s3://pr.digital.ca.gov/pr/${URLSAFE_BRANCH_NAME}
+        run: |
+          # the branch name now crosses a job boundary, and an empty value here
+          # would point --delete at the root of every PR preview
+          if [ -z "${URLSAFE_BRANCH_NAME}" ]; then
+            echo "URLSAFE_BRANCH_NAME is empty; refusing to sync" >&2
+            exit 1
+          fi
+          aws s3 sync --acl public-read --follow-symlinks --delete ./_site s3://pr.digital.ca.gov/pr/${URLSAFE_BRANCH_NAME}
 
       - name: Invalidate Cloudfront cache
         run: AWS_MAX_ATTEMPTS=10 aws cloudfront create-invalidation --distribution-id  E1OXUPLBNPS6DU --paths "/*"

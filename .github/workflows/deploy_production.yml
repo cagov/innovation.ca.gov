@@ -17,12 +17,16 @@ permissions:
 jobs:
   # Test tooling runs third-party code (browsers, test dependencies), so it is
   # kept in its own job. It never shares a filesystem, environment or runner
-  # with the AWS deploy credentials used by build_deploy below, and the _site
+  # with the AWS deploy credentials used by the deploy job below, and the _site
   # it builds is discarded when the job ends.
   test:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@master
+        with:
+          # npm test builds the site, so this job compiles the same
+          # semi-trusted content: leave it no token in .git/config
+          persist-credentials: false
       - name: Use Node.js
         uses: actions/setup-node@master
         with:
@@ -36,15 +40,20 @@ jobs:
           ./node_modules/.bin/playwright install --with-deps
           npm test
 
-  build_deploy:
+  # The build compiles semi-trusted content: anyone who can publish a WordPress
+  # post or page body controls bytes under pages/wordpress-pages and
+  # pages/blog/posts/wordpress-posts. It runs in its own job that never receives
+  # the AWS deploy credentials, and hands the deploy job nothing but the
+  # finished static artifact.
+  build:
     needs: test
     runs-on: ubuntu-26.04
     steps:
-      # - uses: n1hility/cancel-previous-runs@master
-      #   with: 
-      #     token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/checkout@master
-      - name: Use Node.js 
+        with:
+          # do not leave a usable token in .git/config for build code to read
+          persist-credentials: false
+      - name: Use Node.js
         uses: actions/setup-node@master
         with:
           node-version: 22.17.0
@@ -58,8 +67,34 @@ jobs:
           echo 'User-agent: *' > _site/robots.txt
           echo 'Allow: /' >> _site/robots.txt
           echo 'Sitemap: https://innovation.ca.gov/sitemap.xml' >> _site/robots.txt
+      - name: Package site
+        # _site is ~1,500 files and mostly already-compressed images, so this is
+        # a plain tar: one stream to upload, nothing to gain from compression
+        run: tar -cf site.tar -C _site .
+      - name: Upload site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site.tar
+          retention-days: 1
 
-      # Push built site files to S3 production bucket    
+  # This job holds the AWS keys. It deliberately does not check out the
+  # repository and runs nothing the build job could have written: the only
+  # thing crossing the boundary is the static artifact being published.
+  deploy:
+    needs: build
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Download site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+      - name: Unpack site
+        run: |
+          mkdir -p _site
+          tar -xf site.tar -C _site
+
+      # Push built site files to S3 production bucket
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@master
         with:
@@ -74,7 +109,6 @@ jobs:
       #   run: aws s3 cp s3://innovation.ca.gov/fonts s3://innovation.ca.gov/fonts --recursive --metadata-directive REPLACE --cache-control "max-age=15552000"
       # - name: Reset cache-control on images
       #   run: aws s3 cp s3://innovation.ca.gov/img s3://innovation.ca.gov/img --recursive --metadata-directive REPLACE --cache-control "max-age=15552000"
-
 
       - name: Invalidate Cloudfront cache
         run: AWS_MAX_ATTEMPTS=10 aws cloudfront create-invalidation --distribution-id  EB84S7ZI5YNKP --paths "/*"
