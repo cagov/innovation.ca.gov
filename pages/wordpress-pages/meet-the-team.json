@@ -1,7 +1,7 @@
 {
   "meta": {
     "created_date": "2022-03-16T19:26:12",
-    "updated_date": "2026-02-25T21:11:09",
+    "updated_date": "2026-12-08T21:23:03",
     "field_reference": "https://developer.wordpress.org/rest-api/reference/pages/",
     "api_version": "v2",
     "api_url": "https://live-digital-ca-gov.pantheonsite.io/wp-json/wp/v2/",
@@ -18,8 +18,8 @@
     "date": "2022-03-16T12:26:12",
     "date_gmt": "2022-03-16T19:26:12",
     "guid": "https://live-digital-ca-gov.pantheonsite.io/?page_id=244",
-    "modified": "2026-02-25T13:11:09",
-    "modified_gmt": "2026-02-25T21:11:09",
+    "modified": "2026-12-08T13:23:03",
+    "modified_gmt": "2026-12-08T21:23:03",
     "slug": "meet-the-team",
     "status": "publish",
     "type": "page",
