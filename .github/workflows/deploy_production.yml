@@ -15,7 +15,29 @@ permissions:
   contents: read
 
 jobs:
+  # Test tooling runs third-party code (browsers, test dependencies), so it is
+  # kept in its own job. It never shares a filesystem, environment or runner
+  # with the AWS deploy credentials used by build_deploy below, and the _site
+  # it builds is discarded when the job ends.
+  test:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@master
+      - name: Use Node.js
+        uses: actions/setup-node@master
+        with:
+          node-version: 22.17.0
+      - name: Run tests
+        run: |
+          # using npm ci instead of npm install to reduce threat of installing newer packages than intended
+          npm ci
+          # invoke the locked binary directly: unlike npx, this can never
+          # resolve or fetch a package that is not in package-lock.json
+          ./node_modules/.bin/playwright install --with-deps
+          npm test
+
   build_deploy:
+    needs: test
     runs-on: ubuntu-26.04
     steps:
       # - uses: n1hility/cancel-previous-runs@master
@@ -31,8 +53,6 @@ jobs:
           # using npm ci instead of npm install to reduce threat of installing newer packages than intended
           npm ci
           npm run build
-          npx playwright install --with-deps
-          npm test
       - name: Write robots.txt
         run: |
           echo 'User-agent: *' > _site/robots.txt
@@ -58,6 +78,3 @@ jobs:
 
       - name: Invalidate Cloudfront cache
         run: AWS_MAX_ATTEMPTS=10 aws cloudfront create-invalidation --distribution-id  EB84S7ZI5YNKP --paths "/*"
-
-
-
