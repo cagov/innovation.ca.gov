@@ -22,13 +22,13 @@ jobs:
   test:
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # npm test builds the site, so this job compiles the same
           # semi-trusted content: leave it no token in .git/config
           persist-credentials: false
       - name: Use Node.js
-        uses: actions/setup-node@master
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.17.0
       - name: Run tests
@@ -49,12 +49,12 @@ jobs:
     needs: test
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # do not leave a usable token in .git/config for build code to read
           persist-credentials: false
       - name: Use Node.js
-        uses: actions/setup-node@master
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.17.0
       - name: Build Site
@@ -72,7 +72,7 @@ jobs:
         # a plain tar: one stream to upload, nothing to gain from compression
         run: tar -cf site.tar -C _site .
       - name: Upload site artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: site
           path: site.tar
@@ -86,7 +86,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - name: Download site artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: site
       - name: Unpack site
@@ -96,7 +96,7 @@ jobs:
 
       # Push built site files to S3 production bucket
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@master
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}

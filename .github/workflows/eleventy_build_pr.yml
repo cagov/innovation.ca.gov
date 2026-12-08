@@ -23,13 +23,13 @@ jobs:
     if: "!contains(github.head_ref, 'dependabot')"
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # npm test builds the site, so this job compiles the same
           # semi-trusted content: leave it no token in .git/config
           persist-credentials: false
       - name: Use Node.js 22
-        uses: actions/setup-node@master
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.17.0
       - name: Run tests
@@ -52,15 +52,12 @@ jobs:
     outputs:
       urlsafe_branch_name: ${{ steps.branch.outputs.urlsafe_branch_name }}
     steps:
-      # - uses: n1hility/cancel-previous-runs@master
-      #   with: 
-      #     token: ${{ secrets.GITHUB_TOKEN }}
-      - uses: actions/checkout@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # do not leave a usable token in .git/config for build code to read
           persist-credentials: false
       - name: Use Node.js 22
-        uses: actions/setup-node@master
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.17.0
       - name: Get branch name (merge)
@@ -96,24 +93,25 @@ jobs:
       - name: Package site
         run: tar -cf site.tar -C _site .
       - name: Upload site artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: site
           path: site.tar
           retention-days: 1
 
   # This job holds the AWS keys: no checkout, and nothing from the build
-  # workspace but the static artifact being published.
+  # workspace but the static artifact being published. It is also given no
+  # write scope on the GITHUB_TOKEN; the PR comment is posted from the
+  # separate job below so that no third-party action ever runs in a process
+  # that can read the deploy credentials out of its environment.
   deploy:
     needs: build
     runs-on: ubuntu-26.04
-    permissions:
-      pull-requests: write
     env:
       URLSAFE_BRANCH_NAME: ${{ needs.build.outputs.urlsafe_branch_name }}
     steps:
       - name: Download site artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: site
       - name: Unpack site
@@ -122,7 +120,7 @@ jobs:
           tar -xf site.tar -C _site
 
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@master
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
@@ -141,8 +139,19 @@ jobs:
       - name: Invalidate Cloudfront cache
         run: AWS_MAX_ATTEMPTS=10 aws cloudfront create-invalidation --distribution-id  E1OXUPLBNPS6DU --paths "/*"
 
+  # add-pr-comment is a third-party action, so it is kept in a job of its own:
+  # it needs pull-requests: write, and this job has no AWS credentials in its
+  # environment and does not check the repository out.
+  comment:
+    needs: [build, deploy]
+    runs-on: ubuntu-26.04
+    permissions:
+      pull-requests: write
+    env:
+      URLSAFE_BRANCH_NAME: ${{ needs.build.outputs.urlsafe_branch_name }}
+    steps:
       - name: Post URL to PR
-        uses: mshick/add-pr-comment@v2.8.2
+        uses: mshick/add-pr-comment@b8f338c590a895d50bcbfa6c5859251edc8952fc # v2.8.2
         with:
           message: |
             Preview site available at [${{ env.URLSAFE_BRANCH_NAME }}.pr.digital.ca.gov](https://${{ env.URLSAFE_BRANCH_NAME }}.pr.digital.ca.gov/).
