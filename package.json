@@ -39,10 +39,11 @@
     "site:watch:dev": "cross-env NODE_ENV=development eleventy --serve --incremental",
     "site:watch": "eleventy --serve",
     "start": "npm run site:watch",
-    "test": "npx playwright test",
-    "test:all": "cross-env A11Y_MAX_AGE_DAYS=9999 npx playwright test",
-    "test:serve": "npm run build && npx http-server _site/",
-    "test:setup": "npx playwright install-deps chromium && npx playwright install"
+    "test": "playwright test",
+    "test:all": "cross-env A11Y_MAX_AGE_DAYS=9999 playwright test",
+    "test:serve": "npm run build && npm run serve:dist",
+    "serve:dist": "node tools/static-server.mjs _site 8080",
+    "test:setup": "playwright install-deps chromium && playwright install"
   },
   "repository": {
     "type": "git",
