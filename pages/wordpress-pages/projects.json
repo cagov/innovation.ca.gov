@@ -1,7 +1,7 @@
 {
   "meta": {
     "created_date": "2022-03-16T19:25:07",
-    "updated_date": "2026-12-09T22:23:53",
+    "updated_date": "2026-12-09T23:50:44",
     "field_reference": "https://developer.wordpress.org/rest-api/reference/pages/",
     "api_version": "v2",
     "api_url": "https://live-digital-ca-gov.pantheonsite.io/wp-json/wp/v2/",
@@ -18,8 +18,8 @@
     "date": "2022-03-16T12:25:07",
     "date_gmt": "2022-03-16T19:25:07",
     "guid": "https://live-digital-ca-gov.pantheonsite.io/?page_id=242",
-    "modified": "2026-12-09T14:23:53",
-    "modified_gmt": "2026-12-09T22:23:53",
+    "modified": "2026-12-09T15:50:44",
+    "modified_gmt": "2026-12-09T23:50:44",
     "slug": "projects",
     "status": "publish",
     "type": "page",
@@ -318,19 +318,6 @@
         "height": 717,
         "mime_type": "image/webp",
         "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2024/09/phone-mockup-pagefeedback.webp",
-        "source_url_match": true,
-        "featured": false
-      },
-      {
-        "id": 365,
-        "type": "full",
-        "path": "2022/04/vaccine_sentiment_Vaccine-sentiment-analytics.png",
-        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2022/04/vaccine_sentiment_Vaccine-sentiment-analytics.png",
-        "file": "vaccine_sentiment_Vaccine-sentiment-analytics.png",
-        "width": 577,
-        "height": 384,
-        "mime_type": "image/png",
-        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2022/04/vaccine_sentiment_Vaccine-sentiment-analytics.png",
         "source_url_match": true,
         "featured": false
       }
