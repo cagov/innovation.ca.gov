@@ -1,7 +1,7 @@
 {
   "meta": {
     "created_date": "2024-06-05T18:06:43",
-    "updated_date": "2026-12-09T22:32:33",
+    "updated_date": "2026-12-10T00:02:25",
     "field_reference": "https://developer.wordpress.org/rest-api/reference/pages/",
     "api_version": "v2",
     "api_url": "https://live-digital-ca-gov.pantheonsite.io/wp-json/wp/v2/",
@@ -18,8 +18,8 @@
     "date": "2024-06-05T11:06:43",
     "date_gmt": "2024-06-05T18:06:43",
     "guid": "https://live-digital-ca-gov.pantheonsite.io/?page_id=1985",
-    "modified": "2026-12-09T14:32:33",
-    "modified_gmt": "2026-12-09T22:32:33",
+    "modified": "2026-12-09T16:02:25",
+    "modified_gmt": "2026-12-10T00:02:25",
     "slug": "projects-test",
     "status": "publish",
     "type": "page",
@@ -291,32 +291,6 @@
         "height": 768,
         "mime_type": "image/jpeg",
         "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2024/12/hcd-project.jpg",
-        "source_url_match": true,
-        "featured": false
-      },
-      {
-        "id": 372,
-        "type": "full",
-        "path": "2022/04/phone-mockup-covid19.jpg",
-        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2022/04/phone-mockup-covid19.jpg",
-        "file": "phone-mockup-covid19.jpg",
-        "width": 676,
-        "height": 451,
-        "mime_type": "image/jpeg",
-        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2022/04/phone-mockup-covid19.jpg",
-        "source_url_match": true,
-        "featured": false
-      },
-      {
-        "id": 372,
-        "type": "medium",
-        "path": "2022/04/phone-mockup-covid19-576x384.jpg",
-        "wordpress_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2022/04/phone-mockup-covid19-576x384.jpg",
-        "file": "phone-mockup-covid19-576x384.jpg",
-        "width": 576,
-        "height": 384,
-        "mime_type": "image/jpeg",
-        "source_url": "https://live-digital-ca-gov.pantheonsite.io/wp-content/uploads/2022/04/phone-mockup-covid19-576x384.jpg",
         "source_url_match": true,
         "featured": false
       },
