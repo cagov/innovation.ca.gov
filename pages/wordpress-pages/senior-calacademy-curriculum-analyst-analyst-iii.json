@@ -1,7 +1,7 @@
 {
   "meta": {
     "created_date": "2026-12-21T20:12:03",
-    "updated_date": "2026-12-21T20:51:02",
+    "updated_date": "2026-12-21T20:51:08",
     "field_reference": "https://developer.wordpress.org/rest-api/reference/pages/",
     "api_version": "v2",
     "api_url": "https://live-digital-ca-gov.pantheonsite.io/wp-json/wp/v2/",
@@ -18,8 +18,8 @@
     "date": "2026-12-21T12:12:03",
     "date_gmt": "2026-12-21T20:12:03",
     "guid": "https://live-digital-ca-gov.pantheonsite.io/?page_id=4313",
-    "modified": "2026-12-21T12:51:02",
-    "modified_gmt": "2026-12-21T20:51:02",
+    "modified": "2026-12-21T12:51:08",
+    "modified_gmt": "2026-12-21T20:51:08",
     "slug": "senior-calacademy-curriculum-analyst-analyst-iii",
     "status": "publish",
     "type": "page",
